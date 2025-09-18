@@ -15,23 +15,16 @@
 
 #pragma once
 
-#include <category/core/bytes.hpp>
 #include <category/core/config.hpp>
 #include <category/core/int.hpp>
 #include <category/core/result.hpp>
 #include <category/execution/ethereum/chain/genesis_state.hpp>
 
 #include <evmc/evmc.h>
-#include <evmc/evmc.hpp>
-
-#include <optional>
 
 MONAD_NAMESPACE_BEGIN
 
-class State;
 struct BlockHeader;
-struct Receipt;
-struct Transaction;
 
 struct Chain
 {
@@ -54,11 +47,6 @@ struct Chain
     get_max_initcode_size(uint64_t block_number, uint64_t timestamp) const = 0;
 
     virtual GenesisState get_genesis_state() const = 0;
-
-    virtual Result<void> validate_transaction(
-        uint64_t block_number, uint64_t timestamp, Transaction const &,
-        Address const &sender, State &, uint256_t const &base_fee_per_gas,
-        std::vector<std::optional<Address>> const &authorities) const = 0;
 };
 
 MONAD_NAMESPACE_END
